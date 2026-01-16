@@ -1,0 +1,14 @@
+{
+  "name": "qr-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "dev": "next dev", "build": "next build" },
+  "dependencies": {
+    "next": "14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "html5-qrcode": "^2.3.8",
+    "qrcode": "^1.5.3"
+  },
+  "devDependencies": { "typescript": "^5", "@types/react": "^18", "@types/node": "^20", "@types/qrcode": "^1.5.5" }
+}
