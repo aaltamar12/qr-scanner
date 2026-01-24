@@ -45,3 +45,19 @@ export function useQrScanner(elementId: string, onScan: (result: QrResult) => vo
 
   return { isScanning, error, start, stop };
 }
+
+
+/**
+ * Android Chrome camera constraint fix:
+ * Passing { facingMode: "environment" } as a bare string causes
+ * OverconstrainedError on some Android devices with a single camera.
+ * Use the ideal/exact object form so the browser degrades gracefully.
+ */
+export const ANDROID_SAFE_CAMERA_CONSTRAINTS: MediaStreamConstraints = {
+  video: {
+    facingMode: { ideal: "environment" },
+    width: { ideal: 1280 },
+    height: { ideal: 720 },
+  },
+  audio: false,
+};
